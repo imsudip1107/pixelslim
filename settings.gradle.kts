@@ -14,6 +14,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "clean-image-compressor"
+rootProject.name = "PixelSlim"
 include(":app")
 include(":image-compressor")
