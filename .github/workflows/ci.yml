@@ -49,3 +49,19 @@ jobs:
 
       - name: Build unsigned release APK (verify R8 shrinking)
         run: ./gradlew :app:assembleRelease --stacktrace
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: pixelslim-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Upload unsigned release APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: pixelslim-release-unsigned-apk
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          retention-days: 14
+          if-no-files-found: error
