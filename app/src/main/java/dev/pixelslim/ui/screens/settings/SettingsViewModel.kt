@@ -55,7 +55,7 @@ class SettingsViewModel @Inject constructor(
 
     fun clearCache(): Long {
         val freed = compressionRepository.clearCache()
-        settingsRepository.clearMockCache()
+        settingsRepository.resetCacheSize()
         cacheBytes.value = compressionRepository.getCacheSizeBytes()
         return freed
     }

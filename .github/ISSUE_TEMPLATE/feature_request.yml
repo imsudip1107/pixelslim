@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an improvement for PixelSlim or the compression engine
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe what you're trying to accomplish and what's currently missing.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Share how you'd like this feature to work.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Area
+      options:
+        - PixelSlim App (:app)
+        - Compression Engine (:image-compressor)
+        - Both / Not sure
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Any mockups, references, or trade-offs to consider.

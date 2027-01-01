@@ -1,16 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Scoped storage: legacy write permission is only requested on Android 9 (API 28) and below -->
+    <!-- Scoped storage: legacy write permission is only needed on Android 9 (API 28) and below to save to Pictures/PixelSlim -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
-    <!-- Legacy read permission for Android 12 (API 32) and below -->
-    <uses-permission
-        android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32" />
-    <!-- Android 13+ media permission (Photo Picker still works without granting this) -->
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <!-- Image selection uses Android's zero-permission Photo Picker (PickVisualMedia); no media read permissions are declared. -->
 
     <application
         android:name=".PixelSlimApp"

@@ -306,7 +306,7 @@ fun ImageSelectionScreen(
                         description = if (state.activeFilter != GalleryFilter.ALL) {
                             "Clear the active filter to see all imported photos."
                         } else {
-                            "Open the system photo picker to select images. No storage permission is needed on Android 11+."
+                            "Select images with the system Photo Picker. No media read permissions are required."
                         },
                         actionLabel = if (state.activeFilter != GalleryFilter.ALL) {
                             "Show all"

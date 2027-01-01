@@ -230,8 +230,8 @@ class OriginalReplaceHelper @Inject constructor(
             return file.exists() && (expectedSizeBytes <= 0L || file.length() == expectedSizeBytes)
         }
 
-        // First try querying metadata; note that without READ_MEDIA_IMAGES on API 33+, querying
-        // another app's MediaStore row can return null/empty cursor even though createTrashRequest works.
+        // First try querying metadata; without broad media read permissions on API 33+, querying
+        // another app's MediaStore row can return a null/empty cursor even though createTrashRequest works.
         val projection = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.SIZE, MediaStore.MediaColumns.IS_TRASHED)
         } else {
@@ -257,7 +257,7 @@ class OriginalReplaceHelper @Inject constructor(
 
         if (queryOutcome != null) return queryOutcome
 
-        // Fallback when READ_MEDIA_IMAGES isn't granted: verify the row exists via FD size match.
+        // Fallback when direct MediaStore metadata querying isn't permitted: verify row via FD size match.
         return runCatching {
             resolver.openAssetFileDescriptor(targetUri, "r")?.use { afd ->
                 afd.length <= 0L || expectedSizeBytes <= 0L || afd.length == expectedSizeBytes

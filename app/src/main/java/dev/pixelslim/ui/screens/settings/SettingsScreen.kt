@@ -264,13 +264,13 @@ fun SettingsScreen(
                             Text("About PixelSlim", style = MaterialTheme.typography.titleSmall)
                         }
                         Text(
-                            text = "Version ${BuildConfig.VERSION_NAME} · Open-source Apache 2.0 UI scaffold",
+                            text = "Version ${BuildConfig.VERSION_NAME} · Open-source · Apache License 2.0",
                             style = MaterialTheme.typography.bodySmall.tabular(),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         InfoBanner(
                             icon = Icons.Outlined.Info,
-                            text = "Clean-room ImageCompressor engine active. Final compressed images save to Pictures/PixelSlim/ using scoped storage.",
+                            text = "All image compression happens offline on your device. Outputs save to Pictures/PixelSlim/ using scoped storage.",
                         )
                         FlowRow(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),

@@ -66,5 +66,5 @@ interface SettingsRepository {
     fun setAutoOrient(enabled: Boolean)
     fun setKeepOriginals(enabled: Boolean)
     fun setOutputPrefix(prefix: String)
-    fun clearMockCache()
+    fun resetCacheSize()
 }

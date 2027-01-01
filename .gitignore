@@ -19,22 +19,34 @@ captures/
 .cxx/
 *.hprof
 
-# Build outputs & signing keys
+# Build outputs, checksums & signing keys
 *.apk
 *.aab
 *.ap_
 *.dex
 *.jks
 *.keystore
+*.p12
+*.pem
+release-key*
+keystore.properties
+signing.properties
 google-services.json
+*.sha256
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
 
 # OS files
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Logs
+# Logs & temp backups
 *.log
+*.orig
 
 # Local / private workspace artifacts
 reverse_engineering_report.md

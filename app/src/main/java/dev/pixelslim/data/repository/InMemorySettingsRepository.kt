@@ -12,7 +12,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * In-memory reactive [SettingsRepository] (ready to swap for DataStore in production).
+ * In-memory reactive [SettingsRepository] storing active session preferences.
  */
 @Singleton
 class InMemorySettingsRepository @Inject constructor() : SettingsRepository {
@@ -56,7 +56,7 @@ class InMemorySettingsRepository @Inject constructor() : SettingsRepository {
         _settings.update { it.copy(outputPrefix = prefix) }
     }
 
-    override fun clearMockCache() {
+    override fun resetCacheSize() {
         _settings.update { it.copy(cacheSizeBytes = 0L) }
     }
 }

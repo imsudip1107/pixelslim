@@ -29,12 +29,4 @@ object StoragePermissionHelper {
         val permission = requiredWritePermission() ?: return true
         return ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
     }
-
-    /** Optional read permission if a caller chooses to query the full MediaStore gallery directly. */
-    fun requiredReadPermission(sdkInt: Int = Build.VERSION.SDK_INT): String =
-        if (sdkInt >= Build.VERSION_CODES.TIRAMISU) {
-            Manifest.permission.READ_MEDIA_IMAGES
-        } else {
-            Manifest.permission.READ_EXTERNAL_STORAGE
-        }
 }

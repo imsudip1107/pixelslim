@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a crash, compression issue, or UI bug in PixelSlim
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! For security or privacy vulnerabilities, please follow [SECURITY.md](../../SECURITY.md) instead of opening a public issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly and what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open PixelSlim and pick a JPEG image
+        2. Choose format / quality settings
+        3. Tap Compress
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: PixelSlim version
+      placeholder: "e.g., 1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device & Android version
+      placeholder: "e.g., Pixel 8, Android 15 (API 35)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: format
+    attributes:
+      label: Image format involved
+      options:
+        - JPEG
+        - PNG
+        - WebP (Lossy)
+        - WebP (Lossless)
+        - Not format-specific
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Additional context or screenshots
+      description: Attach relevant details, sample image specs (resolution/size), or stack traces if available.
